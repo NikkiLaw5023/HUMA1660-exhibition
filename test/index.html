@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f6ef"><meta name="robots" content="noindex,nofollow">
+<title>弦外有餘｜中國古代繪畫中的琴者與聽者</title>
+<meta name="description" content="從秩序、性別到孤獨，循八件古畫，尋找琴聲周圍的人。香港科技大學 HUMA 1660 線上展覽。">
+<link rel="icon" href="seal.svg"><link rel="preload" as="font" href="song.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css">
+</head><body>
+<header>
+<a class="brand" href="#home"><img src="seal.svg" width="36" height="36" alt="">弦外有餘</a>
+<nav aria-label="展覽單元"><a href="#intro">導言</a><a href="#order">秩序</a><a href="#gender">性別</a><a href="#solitude">孤獨</a><a href="#end">結語</a></nav>
+<div class="tools"><button id="sound" aria-pressed="false" title="開關琴音（古琴《流水》與溪水聲）"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>琴音</span></button>
+<button id="menu" aria-label="展品目錄" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1h7v7H1zM12 1h7v7h-7zM1 12h7v7H1zM12 12h7v7h-7z"/></svg><span>展品目錄</span></button></div>
+<div id="progress"></div>
+</header>
+<main>
+<div id="home">
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 235 108" fill="#44473e">
+<path d="M3 59q17-4 29 7c4-5 15-12 28-11q-16 5-24 15l-7-1Q19 60 3 59M70 32q17-1 23 5 7-11 21-13-12 6-18 16l-5 1Q85 35 70 32M132 49q9-1 17 5 7-6 15-4-9 2-13 7h-4zM178 19q10-3 15 1 4-6 14-6l-13 9-3 1zM204 45l12 2q5-6 13-6l-12 9zM103 79q10 1 14 6 9-7 19-6l-18 9-4-1z"/></svg></div>
+<div class="hero-copy">
+<h1><img src="name.svg" alt="弦外有餘"><span aria-hidden="true">聽琴</span></h1>
+<p>中國古代繪畫中的琴者與聽者</p>
+<a class="enter" href="#intro"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3" fill="none"><rect x="2" y="3" width="3" height="18" rx="1"/><rect x="19" y="3" width="3" height="18" rx="1"/><path d="M5 5h14M5 19h14M5 16l5-5 3 3 2-2 4 4"/></svg>進入展覽</a>
+</div>
+<div class="scrollpiece">
+<div class="roll"><div class="window" id="strip"></div></div><div class="spindle right"></div><div class="spindle left"></div>
+</div>
+<div class="under"><span id="caption">八件展品局部　·　點選觀畫</span><button id="replay" title="重展畫卷" aria-label="重展畫卷"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M5 8a8 8 0 1 1-1 7M4 3v6h6"/></svg></button></div>
+</div>
+<section class="bookend" id="intro">
+<span class="mark">展覽導言</span><h2>琴聲，從不只是一種聲音。</h2>
+<p>當琴聲響起，誰在聽，而這又意味着甚麼？</p>
+<div class="reserve">導言全文待補</div>
+</section>
+<div id="exhibition"></div>
+<section id="end" class="bookend"><span class="mark">展覽結語</span><h2>弦外有餘</h2><div class="reserve">結語待補</div><a href="#home" class="return">回到卷首</a></section>
+</main>
+<footer><span>香港科技大學　HUMA 1660</span><button id="credit">圖像與配樂來源</button><button id="openindex">展品目錄</button></footer>
+<dialog id="panel" aria-labelledby="pt"><div class="hd"><h2 id="pt"></h2><button class="close" aria-label="關閉">×</button></div><div id="pc"></div></dialog>
+<dialog id="light" aria-labelledby="lt">
+<div class="hd"><h2 id="lt"></h2><button class="close" aria-label="關閉觀畫模式">×</button></div>
+<div id="stage"><img id="picture" draggable="false" alt=""><div id="lens"></div></div>
+<div id="controls"><button id="less" aria-label="縮小">−</button><button id="reset" title="還原全圖"></button><button id="more" aria-label="放大">＋</button><button id="switch"></button><button id="glass" aria-pressed="false">放大鏡</button></div>
+</dialog>
+<div id="screen" hidden>
+<canvas id="film" role="img"></canvas>
+<div id="poem" hidden><p>琴聲止息，餘韻未盡。</p><img src="seal.svg" alt=""><button id="finish">前往結語</button></div>
+</div>
+<div id="cinema" hidden role="group" aria-label="動態賞畫控制">
+<button id="playing"></button><button id="again" aria-label="重播" title="重播"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.5 7M4 4v6h6"/></svg></button>
+<input id="scrub" type="range" min="0" value="0" step=".01" aria-label="播放進度">
+<time id="clock"></time>
+<button id="listen"></button>
+<button id="touchArt"></button>
+<button id="original" title="結束動畫，觀看原作">原圖</button>
+</div>
+<audio loop id="music" src="audio/liushui.mp3" preload="none"></audio>
+<script src="data.js"></script><script src="gallery.js"></script><script src="motion.js"></script>
+</body></html>

@@ -1,0 +1,26 @@
+.switcher button.motion{display:inline-flex;align-items:center;gap:7px;color:var(--red);padding:7px 12px;border:1px solid #9d37286b;border-radius:3px;white-space:nowrap}
+.switcher button.motion:hover{background:var(--red);color:var(--paper)}
+.art{position:sticky}
+.art.inplay .switcher{visibility:hidden}.art.inplay .frame{pointer-events:none}.art.inplay .expand{visibility:hidden}
+#screen{position:absolute;z-index:1;overflow:hidden;touch-action:pan-y}
+#film{display:block;width:100%;height:100%;cursor:pointer}
+#poem:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:0;color:#282822;background:linear-gradient(#f8f6ef66,#f8f6ef1c),url(mountains.webp) center / 155% 100%}
+#poem p{font-size:clamp(14px,1.3vw,21px);letter-spacing:.04em;text-align:center}
+#poem img{width:23px;margin:15px auto 28px;transform:rotate(-3deg)}
+#finish{color:var(--red);font-size:.93rem;letter-spacing:.14em;padding:8px 13px;border-block:1px solid #9d37286b}
+#finish:hover{border-color:var(--red)}
+#cinema:not([hidden]){position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;max-width:518px;width:100%;color:var(--ink);gap:clamp(3px,.45vw,10px);font-size:.92rem;z-index:2;container-type:inline-size}
+#cinema button{flex:none;white-space:nowrap;display:flex;align-items:center;justify-content:center;min-height:40px;min-width:36px;gap:6px}
+#cinema button:hover{color:var(--red)}
+#cinema svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.55}
+#scrub{flex:1;min-width:20px;height:38px;margin:0;cursor:pointer;appearance:none;background:linear-gradient(to right,var(--red) var(--progress),#624c3038 var(--progress)) center/100% 2px no-repeat;touch-action:none;accent-color:var(--red)}
+#scrub::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--red)}
+#scrub::-moz-range-thumb{width:11px;height:11px;border:none;border-radius:50%;background:var(--red)}
+#clock{font:13px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+#touchArt{color:var(--red);padding-inline:6px;letter-spacing:.06em}#cinema #touchArt svg{stroke-width:1.2}#original{padding-inline:6px}
+@container(max-width:444px){#clock{display:none}#cinema #touchArt svg{display:none}}
+@container(max-width:320px){#cinema #again{display:none}}
+@media(max-width:840px),(max-height:560px){.art,.wide .art{position:relative}}
+@media(max-width:370px){.art .switcher{gap:9px;font-size:.86rem;letter-spacing:0}.switcher button.motion{padding:6px 9px}}
+
+@media(max-width:840px),(max-height:560px){.art,.wide .art{top:auto}}
