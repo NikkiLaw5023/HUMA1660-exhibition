@@ -90,5 +90,5 @@ article{position:relative;isolation:isolate}
 }
 .bookend .credits-team{margin-top:52px;padding-top:34px;border-top:1px solid var(--line);text-align:left;max-width:720px;margin-inline:auto}
 .bookend .credits-team .mark{display:block;text-align:center;margin-bottom:18px}
-.bookend .credits-team p{font-size:clamp(13px,1.05vw,15px);line-height:1.85;letter-spacing:.03em;margin:0 0 8px;text-align:left;color:var(--muted)}
+.bookend .credits-team p{font-size:clamp(11px,.85vw,13px);line-height:1.75;letter-spacing:.02em;margin:0 0 6px;text-align:left;color:var(--muted)}
 
