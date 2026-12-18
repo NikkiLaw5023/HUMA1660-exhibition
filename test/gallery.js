@@ -21,16 +21,71 @@ function fitCrop(box,x,y,k){
 }
 const watchCrop=new ResizeObserver(items=>items.forEach(({target:b})=>fitCrop(b,...b.pos)))
 function crop(b,pos){b.pos=pos;watchCrop.observe(b);b.querySelector('img').onload=()=>fitCrop(b,...pos);fitCrop(b,...pos)}
+// The eight previews share one small bitmap. Match the focus used by the full-size viewer.
+const atlasWidths=[151,187,294,991,180,1531,526,210], atlasWidth=4070, atlasHeight=394
+const atlas=new Image()
+atlas.decoding='async'
+const previewBoxes=[]
+function fitPreview(a,W,H){
+ const {x,y,zoom,sw}=a.preview, cell=a.firstChild
+ if(!W||!H||!cell||!cell.classList.contains('preview-cell'))return
+ const k=zoom*Math.max(W/sw,H/atlasHeight),w=sw*k,h=atlasHeight*k
+ cell.style.width=w+'px';cell.style.height=h+'px'
+ cell.style.left=Math.min(0,Math.max(W-w,W/2-w*x))+'px'
+ cell.style.top=Math.min(0,Math.max(H-h,H/2-h*y))+'px'
+}
+const previewObserver=new ResizeObserver(entries=>{
+ for(const e of entries)fitPreview(e.target,e.contentRect.width,e.contentRect.height)
+})
 works.forEach(w=>{
  const a=document.createElement('a');a.href='#w'+w.id;a.className='slice'
- a.innerHTML='<img src="'+w.id+'.jpg" alt="'+label(w)+'局部">'
- crop(a,focus[w.id-1]);strip.append(a)
+ a.setAttribute('aria-label',label(w)+'局部')
+ const j=w.id-1,sw=atlasWidths[j],start=atlasWidths.slice(0,j).reduce((s,v)=>s+v,0)
+ const [x,y,zoom]=focus[j]
+ a.preview={x,y,zoom,sw}
+ const cell=document.createElement('span')
+ cell.className='preview-cell'
+ cell.style.backgroundImage='url("strip.webp")'
+ cell.style.backgroundSize=100*atlasWidth/sw+'% 100%'
+ cell.style.backgroundPosition=100*start/(atlasWidth-sw)+'% 50%'
+ a.append(cell);strip.append(a)
+ previewBoxes.push(a);previewObserver.observe(a)
  const show=()=>{cap.textContent=label(w)+' 局部'}
  a.onpointerenter=e=>{if(e.pointerType==='mouse')show()};a.onpointerleave=msg;a.onfocus=show;a.onblur=msg
 })
-function unfurl(){strip.scrollLeft=0;roll.classList.remove('opening');void roll.offsetWidth;roll.classList.add('opening')}
-$('#replay').onclick=unfurl;unfurl()
-roll.addEventListener('pointerdown',()=>roll.classList.remove('opening'))
+const spindle=roll.querySelector('.left')
+function stopRoll(){roll.classList.remove('opening')}
+function unfurl(){
+ stopRoll();strip.scrollLeft=0
+ const distance=roll.querySelector('.right').offsetLeft-spindle.offsetLeft
+ roll.style.setProperty('--travel',distance+'px')
+ roll.classList.remove('pending')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)roll.classList.add('opening')
+}
+let waiting=true
+function reveal(){
+ if(!waiting)return
+ waiting=false
+ if((location.hash&&location.hash!=='#home')||window.scrollY>innerHeight*.65){roll.classList.remove('pending');return}
+ requestAnimationFrame(()=>{
+  if(window.scrollY>innerHeight*.65)roll.classList.remove('pending')
+  else unfurl()
+ })
+}
+atlas.onload=()=>{if(atlas.decode)atlas.decode().then(reveal,reveal);else reveal()}
+atlas.onerror=()=>{
+ previewBoxes.forEach((a,j)=>{
+  previewObserver.unobserve(a)
+  const im=new Image();im.src=works[j].id+'.jpg';im.alt=''
+  a.replaceChildren(im);crop(a,focus[j])
+ })
+ reveal()
+}
+atlas.src='strip.webp'
+$('#replay').onclick=()=>{if(!waiting)unfurl()}
+spindle.addEventListener('animationend',e=>{if(e.animationName==='turn')stopRoll()})
+roll.addEventListener('pointerdown',stopRoll)
+strip.addEventListener('focusin',stopRoll)
 function entry(w,u){
  const i=w.id,refs=w.refs||[]
  const data='<dl>'+[['年代',w.dyn],['媒材',w.m],['尺寸',w.size+' 公分（縱 × 橫）'],['收藏',w.col],...(w.code?[['文物號',w.code]]:[]),...(w.src?[['文物號',i===4?'新00098022':'新00014137']]:[])].map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>'
@@ -71,7 +126,10 @@ function display(w,detail,byHand=false){
  if(prev)watchCrop.unobserve(prev)
  box.classList.toggle('detail',detail)
  const desc=detail?caption(w):label(w)+'全圖'
- const im='<img src="'+i+(detail&&!region[i]?'d':'')+'.jpg" alt="'+desc+'">'
+ const dimensions=[[393,1024],[304,640],[1059,1417],[1258,500],[330,723],[2934,755],[1416,1060],[213,400]]
+ const [iw,ih]=dimensions[i-1]
+ const options=detail?'':' loading="lazy" decoding="async" style="aspect-ratio:auto '+iw+' / '+ih+'"'
+ const im='<img'+options+' src="'+i+(detail&&!region[i]?'d':'')+'.jpg" alt="'+desc+'">'
  if(detail&&region[i]){
   const [x,y,r,h]=region[i],aspect=({1:304/821,2:304/640,3:1059/1417,5:368/867,6:2934/755,7:1416/1060})[i]*r/h
   box.innerHTML='<span class="crop" style="width:min(100%,'+(i===2?390:720)+'px,'+(aspect*(wide(i)?39:54))+'vh);aspect-ratio:'+aspect+'">'+im+'</span>'+magnify

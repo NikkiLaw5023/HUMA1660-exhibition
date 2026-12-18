@@ -5,8 +5,9 @@
 <meta name="theme-color" content="#f8f6ef"><meta name="robots" content="noindex,nofollow">
 <title>弦外有餘｜中國古代繪畫中的琴者與聽者</title>
 <meta name="description" content="從秩序、性別到孤獨，循八件古畫，尋找琴聲周圍的人。香港科技大學 HUMA 1660 線上展覽。">
-<link rel="icon" href="seal.svg"><link rel="preload" as="font" href="song.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css">
+<link rel="icon" href="seal.svg"><link rel="preload" as="image" href="strip.webp" fetchpriority="high">
+<link rel="preload" as="font" href="song.woff" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=folio3"><link rel="stylesheet" href="motion.css">
 </head><body>
 <header>
 <a class="brand" href="#home"><img src="seal.svg" width="36" height="36" alt="">弦外有餘</a>
@@ -24,33 +25,55 @@
 <p>中國古代繪畫中的琴者與聽者</p>
 <a class="enter" href="#intro"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.3" fill="none"><rect x="2" y="3" width="3" height="18" rx="1"/><rect x="19" y="3" width="3" height="18" rx="1"/><path d="M5 5h14M5 19h14M5 16l5-5 3 3 2-2 4 4"/></svg>進入展覽</a>
 </div>
-<div class="scrollpiece">
+<div class="scrollpiece pending">
 <div class="roll"><div class="window" id="strip"></div></div><div class="spindle right"></div><div class="spindle left"></div>
 </div>
 <div class="under"><span id="caption">八件展品局部　·　點選觀畫</span><button id="replay" title="重展畫卷" aria-label="重展畫卷"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M5 8a8 8 0 1 1-1 7M4 3v6h6"/></svg></button></div>
 </div>
-<section class="bookend" id="intro">
-<span class="mark">展覽導言</span><h2>琴聲，從不只是一種聲音。</h2>
-<p>當琴聲響起，誰在聽，而這又意味着甚麼？</p>
-<p>在中國古代的聽琴圖中，撫琴者與聽者之間，始終存在著一種無聲的契約。誰坐得高、誰俯身、誰側耳傾近、誰索性不張揚⋯⋯這些身體安排遠比琴曲本身更引人入勝。無聲的卷軸帶不來聽覺上的琴聲，只能讓我們從視覺上感受。琴聲在這些畫裡與其說是音樂，不如說是一種關係的視覺化，把人安排在各自的位置上，誰在上、誰在下、誰在靠近、誰已離開。畫家不畫聲音，只畫代替我們聽聲音的人；而恰恰是這些人，替琴聲說出了它不便明言的部分。</p>
+<section id="intro" class="bookend" aria-labelledby="intro-title">
+<div class="essay">
+<div class="inscription">
+<span class="mark">展覽導言</span>
+<h2 id="intro-title"><span>琴聲，</span><span>從不只是一種聲音。</span></h2>
+<img src="seal.svg" alt="" width="27" height="27">
+</div>
+<div class="essay-text">
+<p class="lead">當琴聲響起，誰在聽，而這又意味着甚麼？</p>
+<p>在中國古代的聽琴圖中，撫琴者與聽者之間，始終存在著一種無聲的契約。誰坐得高、誰俯身、誰側耳傾近、誰索性不張揚⋯⋯這些身體安排遠比琴曲本身更引人入勝。</p>
+<p>無聲的卷軸帶不來聽覺上的琴聲，只能讓我們從視覺上感受。琴聲在這些畫裡與其說是音樂，不如說是一種關係的視覺化，把人安排在各自的位置上，誰在上、誰在下、誰在靠近、誰已離開。畫家不畫聲音，只畫代替我們聽聲音的人；而恰恰是這些人，替琴聲說出了它不便明言的部分。</p>
 <p>這場展覽從八件作品出發，追問同一個問題：當琴聲響起，誰在聽，而這又意味著什麼？我們將沿著一條線索前行，在宋元的聽琴圖中，聽者的躬身與仰面體現著君臣秩序；晚宋至明清，撫琴者變為女性，聽者的姿態將權力關係從禮儀轉為性別化的凝視；最終，當聽者從畫面消失，琴聲不再服從於任何社會關係，而成為撫琴者對自己聲音的絕對主張。</p>
-<p>八件作品，三個單元。一條從「秩序」到「性別」再到「孤獨」的線索。我們邀請你來觀看，不只是琴，而是琴聲周圍的人。因為那裡藏著中國藝術中關於權力、慾望與自我的無聲敘述。</p>
+<p>八件作品，三個單元。一條從<a href="#order">「秩序」</a>到<a href="#gender">「性別」</a>再到<a href="#solitude">「孤獨」</a>的線索。我們邀請你來觀看，不只是琴，而是琴聲周圍的人。因為那裡藏著中國藝術中關於權力、慾望與自我的無聲敘述。</p>
+</div>
+<div class="distant" aria-hidden="true"><svg viewBox="0 0 235 108" fill="#44473e">
+<path d="M3 59q17-4 29 7c4-5 15-12 28-11q-16 5-24 15l-7-1Q19 60 3 59M70 32q17-1 23 5 7-11 21-13-12 6-18 16l-5 1Q85 35 70 32M132 49q9-1 17 5 7-6 15-4-9 2-13 7h-4zM178 19q10-3 15 1 4-6 14-6l-13 9-3 1zM204 45l12 2q5-6 13-6l-12 9zM103 79q10 1 14 6 9-7 19-6l-18 9-4-1z"/></svg></div>
+</div>
 </section>
 <div id="exhibition"></div>
-<section id="end" class="bookend">
-  <span class="mark">展覽結語</span><h2>弦外有餘</h2>
-  <p>本展覽共以八件作品展示「聽琴」由外在人際關係走向內在獨處的演變。</p>
-  <p>繪畫本是無聲的媒介，歷代畫家描繪撫琴與聽琴，從來不只是為了再現音樂，更是為了藉人物的神態與視線，展現人際的親疏尊卑。在當中，當「秩序」的禮法與「性別」的凝視張力逐漸退去，畫面最終只剩下「孤獨」的山水風景，以及琴者獨處的心境。這些便正是「弦外有餘」之意，透過無聲的畫作，以「琴者與聽者」的距離，展現了弦音之外的人際關係與情感，當獨處時，兩者的界線隨之消散，令琴者自身化為聽者，只為自己而彈。最終當高士停下撥弦，轉為傾聽自然，連琴音亦無須再追尋，在無聲之中展望自然，享受自在意趣。</p>
-  <div class="credits-team">
+<section id="end" class="bookend" aria-labelledby="end-title">
+<div class="essay">
+<div class="inscription">
+<span class="mark">展覽結語</span>
+<h2 id="end-title">弦外有餘</h2>
+<img src="seal.svg" alt="" width="27" height="27">
+</div>
+<div class="essay-text">
+<p class="lead">本展覽共以八件作品展示「聽琴」<span>由外在人際關係走向內在獨處的演變。</span></p>
+<p>繪畫本是無聲的媒介，歷代畫家描繪撫琴與聽琴，從來不只是為了再現音樂，更是為了藉人物的神態與視線，展現人際的親疏尊卑。在當中，當「秩序」的禮法與「性別」的凝視張力逐漸退去，畫面最終只剩下「孤獨」的山水風景，以及琴者獨處的心境。</p>
+<p>這些便正是「弦外有餘」之意，透過無聲的畫作，以「琴者與聽者」的距離，展現了弦音之外的人際關係與情感，當獨處時，兩者的界線隨之消散，令琴者自身化為聽者，只為自己而彈。</p>
+<p class="last-verse">最終當高士停下撥弦，轉為傾聽自然，連琴音亦無須再追尋，在無聲之中展望自然，享受自在意趣。</p>
+</div>
+<div class="distant" aria-hidden="true"><svg viewBox="0 0 235 108" fill="#44473e">
+<path d="M3 59q17-4 29 7c4-5 15-12 28-11q-16 5-24 15l-7-1Q19 60 3 59M70 32q17-1 23 5 7-11 21-13-12 6-18 16l-5 1Q85 35 70 32M132 49q9-1 17 5 7-6 15-4-9 2-13 7h-4zM178 19q10-3 15 1 4-6 14-6l-13 9-3 1zM204 45l12 2q5-6 13-6l-12 9zM103 79q10 1 14 6 9-7 19-6l-18 9-4-1z"/></svg></div>
+</div>
+<div class="credits-team">
     <span class="mark">組內分工</span>
-    <p><strong>LU, Yi Sum</strong> 21172959 《宋，趙佶繪 聽琴圖軸》, 《陳洪綬聽琴軸》的展覽文字撰寫、圖像, 展覽導言撰寫</p>
-    <p><strong>Law Tsz Yan</strong> 20950691 元人畫聽琴圖 軸, 宮姬調琴圖 卷 的展覽文字撰寫、圖像, 網頁製作</p>
-    <p><strong>Wong Po Ting Alvin</strong> 21064798 宋人十八學士（琴） 軸, 文伯仁《撫琴自得》的展覽文字撰寫、圖像, 結語撰寫</p>
-    <p><strong>Wang Chung Wai</strong> 21065455 《伯牙鼓琴圖》卷,《停琴高士圖》軸 的展覽文字撰寫、圖像, 網頁製作</p>
+    <p><span><strong>LU, Yi Sum</strong> <small>21172959</small></span> <span>《宋，趙佶繪 聽琴圖軸》, 《陳洪綬聽琴軸》的展覽文字撰寫、圖像, 展覽導言撰寫</span></p>
+    <p><span><strong>Law Tsz Yan</strong> <small>20950691</small></span> <span>元人畫聽琴圖 軸, 宮姬調琴圖 卷 的展覽文字撰寫、圖像, 網頁製作</span></p>
+    <p><span><strong>Wong Po Ting Alvin</strong> <small>21064798</small></span> <span>宋人十八學士（琴） 軸, 文伯仁《撫琴自得》的展覽文字撰寫、圖像, 結語撰寫</span></p>
+    <p><span><strong>Wang Chung Wai</strong> <small>21065455</small></span> <span>《伯牙鼓琴圖》卷,《停琴高士圖》軸 的展覽文字撰寫、圖像, 網頁製作</span></p>
   </div>
-  <a href="#home" class="return">回到卷首</a>
+<a href="#home" class="return"><svg width="16" height="19" viewBox="0 0 16 19" aria-hidden="true" stroke="currentColor" stroke-width="1.2" fill="none"><path d="M8 18V2M2 8l6-6 6 6"/></svg>回到卷首</a>
 </section>
-<a href="#home" class="return">回到卷首</a></section>
 </main>
 <footer><span>香港科技大學　HUMA 1660</span><button id="credit">圖像與配樂來源</button><button id="openindex">展品目錄</button></footer>
 <dialog id="panel" aria-labelledby="pt"><div class="hd"><h2 id="pt"></h2><button class="close" aria-label="關閉">×</button></div><div id="pc"></div></dialog>
@@ -72,5 +95,5 @@
 <button id="original" title="結束動畫，觀看原作">原圖</button>
 </div>
 <audio loop id="music" src="audio/liushui.mp3" preload="none"></audio>
-<script src="data.js?v=f0edec865d"></script><script src="gallery.js"></script><script src="motion.js"></script>
+<script src="data.js?v=f0edec865d"></script><script src="gallery.js?v=folio3"></script><script src="motion.js"></script>
 </body></html>
