@@ -1,9 +1,9 @@
 'use strict'
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const units=[['order','秩序','從君臣之禮，到知音之交',1,4],['gender','性別','誰在撫琴，誰在凝望？',5,6],['solitude','孤獨','一人獨奏，停琴獨坐',7,8]]
-const loc={3:'畫心中下方',7:'畫心右下方',2:'畫幅下方',4:'畫心中段',6:'畫心右側',8:'畫幅下方偏左'}
+const loc={1:'畫幅中下方',3:'畫心中下方',5:'畫幅中下部',7:'畫心右下方',2:'畫幅下方',4:'畫心中段',6:'畫心右側',8:'畫幅下方偏左'}
 const focus=[[.54,.67,1.65],[.5,.62,1.22],[.51,.49,1.48],[.32,.55,1.12],[.45,.56,1.19],[.732,.51,1.13],[.635,.565,1.78],[.34,.65,1.39]]
-const region={3:[.23,.43,.52,.37],7:[.425,.425,.328,.335],2:[.006,.58,.988,.42],6:[.515,.225,.305,.588]}
+const region={1:[.17,.57,.65,.23],3:[.23,.43,.52,.37],5:[.05,.45,.90,.46],7:[.425,.425,.328,.335],2:[.006,.58,.988,.42],6:[.515,.225,.305,.588]}
 const wide=id=>id===4||id===6
 const num=n=>String(n).padStart(2,'0')
 const link=(name,url)=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+'</a>'
@@ -73,7 +73,7 @@ function display(w,detail,byHand=false){
  const desc=detail?caption(w):label(w)+'全圖'
  const im='<img src="'+i+(detail&&!region[i]?'d':'')+'.jpg" alt="'+desc+'">'
  if(detail&&region[i]){
-  const [x,y,r,h]=region[i],aspect=({2:304/640,3:1059/1417,6:2934/755,7:1416/1060})[i]*r/h
+  const [x,y,r,h]=region[i],aspect=({1:304/821,2:304/640,3:1059/1417,5:368/867,6:2934/755,7:1416/1060})[i]*r/h
   box.innerHTML='<span class="crop" style="width:min(100%,'+(i===2?390:720)+'px,'+(aspect*(wide(i)?39:54))+'vh);aspect-ratio:'+aspect+'">'+im+'</span>'+magnify
   crop(box.firstChild,[x+r/2,y+h/2,1/Math.max(r,h)])
   const node=box.firstChild
